@@ -82,11 +82,11 @@ class Frontend:
         lookups = self.backend.lookups
 
         self.airport = st.selectbox(
-            "Airport", lookups.airports(), format_func=lambda c: code_label(c, AIRPORT_NAMES)
+            "Connecting airport", lookups.airports(), format_func=lambda c: code_label(c, AIRPORT_NAMES)
         )
 
         origins = lookups.origins_at(self.airport)
-        origin_search = st.text_input("Search", "", placeholder="Type to filter")
+        origin_search = st.text_input("Filter origin airports", "", placeholder="Type to filter")
         origin_options = search_codes(origins, lookups.origin_names, origin_search)
 
         if not origin_options:
@@ -94,16 +94,16 @@ class Frontend:
             origin_options = search_codes(origins, lookups.origin_names, "")
 
         self.origin = st.selectbox(
-            "Flying in from", origin_options, format_func=lambda c: code_label(c, lookups.origin_names)
+            "Origin airport", origin_options, format_func=lambda c: code_label(c, lookups.origin_names)
         )
 
         self.carrier_in = st.selectbox(
-            "Arriving carrier",
+            "Arriving airline",
             lookups.carriers_in_at(self.airport),
             format_func=lambda c: code_label(c, lookups.carrier_names),
         )
         self.carrier_out = st.selectbox(
-            "Departing carrier",
+            "Departing airline",
             lookups.carriers_out_at(self.airport),
             format_func=lambda c: code_label(c, lookups.carrier_names),
         )
@@ -111,7 +111,9 @@ class Frontend:
         self.month = month_idx + 1
 
         self.layover_min = st.slider("Layover (minutes)", min_value=30, max_value=240, value=60, step=5)
-        self.arrival_hour = st.slider("Arrival hour", min_value=0, max_value=23, value=12)
+        self.arrival_hour = st.slider(
+            f"Arrival time at {self.airport} (local)", min_value=0, max_value=23, value=12, format="%d:00"
+        )
 
         return {
             "airport": self.airport,
@@ -161,13 +163,17 @@ class Frontend:
 
     def render_chart(self, rows: list) -> None:
         """Success rate by airport at the selected layover, selected airport highlighted."""
+        bucket = layover_bucket(pd.Series([self.layover_min])).iloc[0]
+        st.subheader(f"Success rate by airport, {MONTH_NAMES[self.month - 1]}, {bucket} min layover")
+
+        if not rows:
+            st.write("Comparison data is not available right now. Refresh the page to try again.")
+            return
+
         columns = ["airport", "month", "layover_bucket", "n", "success_rate"]
         by_airport = pd.DataFrame(rows, columns=columns)
         by_airport["label"] = by_airport["airport"].map(lambda c: code_label(c, AIRPORT_NAMES))
         by_airport["selected"] = by_airport["airport"] == self.airport
-
-        bucket = layover_bucket(pd.Series([self.layover_min])).iloc[0]
-        st.subheader(f"Success rate by airport, {MONTH_NAMES[self.month - 1]}, {bucket} min layover")
 
         chart = (
             alt.Chart(by_airport)
