@@ -1,0 +1,165 @@
+{
+  "provenance": {
+    "git_sha": "0f6570889f8c8f0556170c54aa5529084755c3ab",
+    "git_dirty": false,
+    "generated_at_utc": "2026-11-28T18:50:53.288980+00:00",
+    "description": "Minimum-connection-time sensitivity sweep: relabels the same candidate pairs at each mct_min and retrains, holding every other parameter fixed. The mct_min=45 row is a determinism check against the committed results/evaluation.json, not a separate model.",
+    "parameters": {
+      "mct_min_values": [
+        30,
+        45,
+        60,
+        75
+      ],
+      "slack_window_min": {
+        "min": 30,
+        "max": 240
+      },
+      "candidate_cap_per_arrival": 20,
+      "pairs_sampling_seed": 0,
+      "train_subsample_seed": 0,
+      "subsample_target_rows": 5000000,
+      "calibration_fraction": 0.1,
+      "train_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "test_months": [
+        11,
+        12
+      ]
+    },
+    "versions": {
+      "pinned": {
+        "lightgbm": "4.6.0",
+        "scikit-learn": "1.3.2",
+        "pandas": "2.0.3",
+        "numpy": "1.24.4"
+      },
+      "installed": {
+        "lightgbm": "4.6.0",
+        "scikit-learn": "1.3.2",
+        "pandas": "2.0.3",
+        "numpy": "1.24.4"
+      }
+    }
+  },
+  "determinism_check": {
+    "auc": 0.8125381429796494,
+    "committed_auc": 0.8125381429796494,
+    "auc_matches": true,
+    "reliability_gap": 0.037041345418909244,
+    "committed_reliability_gap": 0.037041345418909244,
+    "gap_matches": true
+  },
+  "by_mct": [
+    {
+      "mct_min": 30,
+      "total_pairs": 27742956,
+      "base_rate_made": 0.9135926971877114,
+      "model": {
+        "accuracy": 0.9116288461687815,
+        "auc": 0.7791335118013268
+      },
+      "baselines": {
+        "always_predict_made": {
+          "accuracy": 0.9116532548409608
+        },
+        "slack_threshold": {
+          "threshold_min": 45,
+          "accuracy": 0.8756411437016195,
+          "auc": 0.7169168762135087
+        }
+      },
+      "worst_reliability_gap_after_calibration": 0.03987304573345041,
+      "row_counts": {
+        "train": 4499998,
+        "calibration": 500001,
+        "test": 4506595
+      }
+    },
+    {
+      "mct_min": 45,
+      "total_pairs": 27742956,
+      "base_rate_made": 0.8753838632047717,
+      "model": {
+        "accuracy": 0.880409710657381,
+        "auc": 0.8125381429796494
+      },
+      "baselines": {
+        "always_predict_made": {
+          "accuracy": 0.8747251528038352
+        },
+        "slack_threshold": {
+          "threshold_min": 45,
+          "accuracy": 0.8697506654136882,
+          "auc": 0.7734434803365098
+        }
+      },
+      "worst_reliability_gap_after_calibration": 0.037041345418909244,
+      "row_counts": {
+        "train": 4499998,
+        "calibration": 500001,
+        "test": 4506595
+      }
+    },
+    {
+      "mct_min": 60,
+      "total_pairs": 27742956,
+      "base_rate_made": 0.8124910698052508,
+      "model": {
+        "accuracy": 0.854120905029185,
+        "auc": 0.8544262510017745
+      },
+      "baselines": {
+        "always_predict_made": {
+          "accuracy": 0.8132350477466912
+        },
+        "slack_threshold": {
+          "threshold_min": 45,
+          "accuracy": 0.8462821709073036,
+          "auc": 0.8310689845456342
+        }
+      },
+      "worst_reliability_gap_after_calibration": 0.03927406132743505,
+      "row_counts": {
+        "train": 4499998,
+        "calibration": 500001,
+        "test": 4506595
+      }
+    },
+    {
+      "mct_min": 75,
+      "total_pairs": 27742956,
+      "base_rate_made": 0.7371058080472751,
+      "model": {
+        "accuracy": 0.8452632197923265,
+        "auc": 0.8853365323099143
+      },
+      "baselines": {
+        "always_predict_made": {
+          "accuracy": 0.7380279346158242
+        },
+        "slack_threshold": {
+          "threshold_min": 45,
+          "accuracy": 0.7912494910237108,
+          "auc": 0.8701274638427424
+        }
+      },
+      "worst_reliability_gap_after_calibration": 0.037554873371213854,
+      "row_counts": {
+        "train": 4499998,
+        "calibration": 500001,
+        "test": 4506595
+      }
+    }
+  ]
+}
